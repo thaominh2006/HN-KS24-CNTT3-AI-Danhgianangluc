@@ -74,17 +74,17 @@ class Tier2FeaturesTest {
 
     @Test
     void renewLoan_checksErrorsInRequiredOrder() throws Exception {
-        // 1. Not found -> 404 NOT_FOUND
+        // 1. Không tìm thấy -> 404 NOT_FOUND
         mvc.perform(post("/api/loans/9999/renew"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("NOT_FOUND"));
 
-        // 2. Returned (Loan 3 is both returned and overdue) -> 409 ALREADY_RETURNED
+        // 2. Đã trả (Lượt mượn 3 vừa đã trả vừa quá hạn) -> 409 ALREADY_RETURNED
         mvc.perform(post("/api/loans/3/renew"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.error").value("ALREADY_RETURNED"));
 
-        // 3. Overdue checked before renew limit -> 409 OVERDUE even with renewCount >= 2
+        // 3. Quá hạn được kiểm tra trước giới hạn gia hạn -> 409 OVERDUE dù renewCount >= 2
         Loan overdueMaxed = loanRepository.findById(2L).orElseThrow();
         overdueMaxed.setRenewCount(2);
         loanRepository.saveAndFlush(overdueMaxed);
@@ -116,7 +116,7 @@ class Tier2FeaturesTest {
                 .andExpect(jsonPath("$[1].overdueDays").value(0))
                 .andExpect(jsonPath("$[1].lateFee").value(0));
 
-        // Returned late (Loan 3) + early return clamps overdueDays to 0
+        // Trả muộn (Lượt mượn 3) + trả sớm giữ overdueDays = 0
         Loan earlyReturn = new Loan();
         earlyReturn.setBook(bookRepository.findById(5L).orElseThrow());
         earlyReturn.setReaderEmail("binh.tran@example.com");

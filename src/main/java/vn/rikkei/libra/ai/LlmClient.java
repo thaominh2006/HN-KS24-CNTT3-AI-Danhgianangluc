@@ -131,7 +131,7 @@ public class LlmClient {
                 long seconds = Long.parseLong(retryAfter.get().trim());
                 return Math.min(MAX_RETRY_AFTER_SECONDS, Math.max(0L, seconds)) * 1000L;
             } catch (NumberFormatException ignored) {
-                // Fall back to default short wait
+                // Dùng thời gian chờ mặc định khi không đọc được Retry-After
             }
         }
         return DEFAULT_429_RETRY_MILLIS;

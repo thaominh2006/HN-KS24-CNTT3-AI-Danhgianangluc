@@ -235,7 +235,7 @@ class Tier3AiTest {
 
     @Test
     void handles429RetryCachesSameQueryAndResistsPromptInjection() throws Exception {
-        // 429 retry-after once then 200
+        // Gặp 429 thì thử lại một lần theo Retry-After rồi trả về 200
         AtomicInteger calls = new AtomicInteger(0);
         activeHandler = exchange -> {
             if (calls.incrementAndGet() == 1) {
@@ -254,7 +254,7 @@ class Tier3AiTest {
                 .andExpect(jsonPath("$.items[0].bookId").value(5));
         assertThat(REQUEST_COUNT.get()).isEqualTo(2);
 
-        // Cache hit: same query (trimmed, case-insensitive) + same limit -> no LLM call
+        // Trúng cache: cùng query (bỏ khoảng trắng, không phân biệt hoa thường) + cùng limit -> không gọi LLM
         mvc.perform(post("/api/ai/recommendations")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"query\": \"thiếu nhi\", \"limit\": 2}"))
@@ -262,7 +262,7 @@ class Tier3AiTest {
                 .andExpect(jsonPath("$.items[0].bookId").value(5));
         assertThat(REQUEST_COUNT.get()).isEqualTo(2);
 
-        // Prompt injection: LLM tricked into returning 99999 & out-of-stock 6 -> output validation returns []
+        // Chống prompt injection: LLM bị dụ trả về id 99999 và sách hết hàng id 6 -> bị lọc còn []
         activeHandler = exchange -> respondJson(exchange, 200, wrapCompletion(
                 "{\"recommendations\":[{\"bookId\":99999,\"reason\":\"injected\"},{\"bookId\":6,\"reason\":\"oos\"}]}"));
 
