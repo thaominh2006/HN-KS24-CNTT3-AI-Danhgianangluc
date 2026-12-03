@@ -1,10 +1,10 @@
 # Bài làm Applied AI
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên: Đỗ Thảo Minh
+Mã sinh viên: B24DTCN140
+Lớp: HN-KS24-CNTT3
 Repository: https://github.com/thaominh2006/HN-KS24-CNTT3-AI-Danhgianangluc.git
-Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Gemini
+Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Gemini, Claude
 
 ## 1. Nhật ký dùng AI (Mục 4.4 – tối thiểu 5 dòng, mỗi dòng đủ 4 cột)
 
